@@ -8,11 +8,13 @@
 
 ## Upcoming Features
 
+#### Planned
+
+- User can see all other users' picks, and a live leaderboard tallying each submission's points: moved into the [design document](./design-document.md#leaderboard-page) on 12/01 (Milestones 11-14). Rankings come from ESPN's public API.
+- Winner of the season is shown to all users at the end of the season: part of Milestone 14.
+
 #### High Priority
 
-- User can see all other users' picks.
-- User can view a live leaderboard tallying each submission's points.
-  - Need a way to keep updated ranking info when it comes out--either manual, weekly entry or an API
 - Stats page: View Ty's notes
 
 #### Medium Priority
@@ -24,4 +26,3 @@
 
 - User can submit *new* picks before the start of the season.
 - Results are provided to all users at the end of the season.
-- Winner of the season is shown to all users at the end of the season.
