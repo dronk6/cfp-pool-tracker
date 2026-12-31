@@ -36,4 +36,5 @@ They write to the local database, and refuse to run unless `SUPABASE_URL` points
 | `app/my-picks/my-picks.db.test.ts` | The My Picks loader | | `app/my-picks/my-picks.db` |
 | `app/my-picks/edit-window.db.test.ts` | The edit-window message against real `seasons` RLS | Needs at least 15 teams seeded; creates and removes `seasons` rows for the throwaway years 2095 and 2096; only `lib/clock` is mocked | `app/my-picks/edit-window.db` |
 | `supabase/all-submissions.db.test.ts` | The `all_submissions` view's contents, and that the API can't read it | | `supabase/all-submissions.db` |
+| `supabase/leaderboard-entries.db.test.ts` | The `leaderboard_entries` function: rows, `is_self`, the edit-window gate, anonymous refusal, and the server helper | Needs teams seeded; creates two throwaway users and `seasons` rows for the throwaway years 2991 to 2993 | `supabase/leaderboard-entries.db` |
 | `scripts/seed-teams/seed-teams.db.test.ts`, `scripts/seed-participants/seed-participants.db.test.ts` | The seed scripts | Need no publishable key | `scripts/seed-teams`, `scripts/seed-participants` |
