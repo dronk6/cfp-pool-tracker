@@ -8,7 +8,7 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--nav-border);
+  border: 1px solid var(--control-border);
   border-radius: 50%;
   background: var(--nav-hover);
   color: inherit;
@@ -68,7 +68,7 @@
 }
 
 .cancel {
-  border: 1px solid var(--nav-border);
+  border: 1px solid var(--control-border);
   background: transparent;
   color: inherit;
 }
