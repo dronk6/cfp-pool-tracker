@@ -922,6 +922,19 @@ Nice-to-haves from the My Picks section, to be ticketed only if time permits: te
   - Blockers/Open Questions:
     - None.
 
+- PR 36: Give text fields, dropdowns and buttons a 3:1 border
+  - User Story: As a participant with low vision, I would like to see where the text fields, dropdowns and buttons are, so I can find the email and code fields when I log in and the team dropdowns when I edit my picks.
+  - Requirements:
+    - A new `--control-border: #71717a` in `app/globals.css`, the same in both themes. The login fields and team dropdowns must use it (WCAG 1.4.11); the neutral buttons and the avatar use it for consistency.
+    - `--nav-border` keeps its decorative uses (the nav divider, the mobile menu divider, the popup outline). Primary buttons, Log Out and hover states are unchanged.
+    - Contrast: 4.83:1 on the light page, 4.33:1 on the light nav, 4.10:1 on the dark page, 3.52:1 on the dark nav (today 1.48:1 and 1.58:1).
+    - Verified by a manual light and dark check at about 375px. No new automated test, by decision.
+  - Notes:
+    - Full requirements are in issue #94. Split from PR 27 (#74) on 12/31: it's the one accessibility failure that holds whatever palette PR 27 ends up with.
+    - A unit test of the constant was rejected: it wouldn't catch a control pointing back at `--nav-border`. Systematic color tests stay with PR 27.
+  - Blockers/Open Questions:
+    - None. Target: before the leaderboard goes live (Jan 9).
+
 Hardening, also only if time permits:
 
 - Enforce the edit window in the database (RLS update policy or RPC) as defense in depth. Today only the API checks it, so someone holding the publishable key and their own access token could edit outside the window by calling Supabase directly (they could still change only their own current picks).
