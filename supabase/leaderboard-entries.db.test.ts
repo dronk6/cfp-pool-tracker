@@ -5,6 +5,7 @@
 import { randomUUID } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { getLeaderboardEntries } from "../lib/leaderboard/get-entries";
 import { createLocalAdminClient, runDbTests } from "../tests/local-db";
 
 const CLOSED_YEAR = 2991; // edit window closed long ago
@@ -161,5 +162,25 @@ describe.skipIf(!runDbTests)("leaderboard_entries function against the local sta
     const { data, error } = await admin.rpc("leaderboard_entries", { p_year: CLOSED_YEAR });
     if (error) throw error;
     expect(data).toEqual(expectedRows(null));
+  });
+
+  it("is read in camelCase by the server helper", async () => {
+    const entries = await getLeaderboardEntries(CLOSED_YEAR, amy);
+    expect(entries).toEqual([
+      {
+        name: "Amy Test",
+        currentPlayoff: teamIds.slice(0, 12),
+        currentTiebreakers: teamIds.slice(12, 15),
+        championId: teamIds[3],
+        isSelf: true,
+      },
+      {
+        name: "Zed Test",
+        currentPlayoff: teamIds.slice(0, 12).reverse(),
+        currentTiebreakers: teamIds.slice(12, 15),
+        championId: null,
+        isSelf: false,
+      },
+    ]);
   });
 });
