@@ -20,7 +20,7 @@
 | [authentication.md](./authentication.md) | The email-code sign-in flow, the proxy and route gate, the login page, sign-out and the nav bar |
 | [api.md](./api.md) | Every API route: request and response contracts, status codes, and the edit-window rules |
 | [my-picks.md](./my-picks.md) | The My Picks page, its loader and what reaches the browser, the edit view and save flow, team logos, validation |
-| [database.md](./database.md) | Schema, the `all_submissions` view, local database commands, changing the schema, row-level security, migrations to production, seasons and the edit window |
+| [database.md](./database.md) | Schema, the `all_submissions` view, the `leaderboard_entries` function, local database commands, changing the schema, row-level security, migrations to production, seasons and the edit window |
 | [seeding.md](./seeding.md) | Seeding teams and participants: CSV formats, dry runs, `--apply --production`, re-running, corrections |
 | [deployment.md](./deployment.md) | Vercel, the CI check, and branch protection |
 | [admin-runbook.md](./admin-runbook.md) | The yearly admin steps for the maintainer, and how Tyler views everyone's picks |
