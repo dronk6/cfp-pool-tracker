@@ -21,7 +21,9 @@ Automate the submission and validation of participants' updates to their CFP Poo
 
 This document covers features desired before the October 17 at noon ET deadline, which is when week 6 of the season ends. For out-of-scope features, see the [roadmap](./roadmap.md).
 
-Added 12/01 after the [10/28 meeting](./10-28_meeting_notes.md): a Leaderboard for the rest of the 2026 season (Milestones 11-14), with projected points before the Dec 6 selection show and a pool winner after the national title game. See [Leaderboard Page](#leaderboard-page).
+Added 12/01 after the [10/28 meeting](./10-28_meeting_notes.md): a Leaderboard for the rest of the 2026 season (Milestones 11-14), with a pool winner after the national title game. See [Leaderboard Page](#leaderboard-page).
+
+Re-planned 12/31: work starts during the playoff, after the Dec 6 selection show (the field is set and the Quarterfinals are under way), so the projected field and projected points were dropped and the milestones were re-dated around the Jan 14-15 semifinals and the Jan 25 title game.
 
 ## Requirements
 
@@ -37,7 +39,7 @@ Added 12/01 after the [10/28 meeting](./10-28_meeting_notes.md): a Leaderboard f
 - User can view a home page which introduces the game, explains its rules, and tells the user where to get help should they need it.
 - The site is hosted somewhere that allows all users to access it.
 - The site is mobile-friendly (users will likely be accessing the site via mobile device).
-- *(Added 12/01)* After the edit window closes, users can see every participant's current picks and champion, a leaderboard of points (projected until the playoff field is set), the current CFP rankings and what they get points for; and once the title game is played, the pool winner.
+- *(Added 12/01)* After the edit window closes, users can see every participant's current picks and champion, a leaderboard of points scored against the playoff field, the playoff field and the final CFP rankings, and what they get points for; and once the title game is played, the pool winner.
 
 ### Out of Scope
 
@@ -195,11 +197,11 @@ As a participant, I would like to see how I'm doing against everyone else in the
   - 1 point per top-12 pick in the field, and 1 more for the correct seed;
   - 3 for the champion, only once it is known;
   - First Three Out picks break ties.
-- Before the Dec 6 selection show, project the field from the rankings (Power Four and Group of Five auto bids, straight seeding) and label the points "projected".
+- No projected field or projected points (dropped 12/31): the work starts after the field is set. Projection is on the [roadmap](./roadmap.md) for a future season.
 - Add a `/leaderboard` page, gated like My Picks and linked in the nav:
   - a scoring line;
   - the signed-in user's standing;
-  - a collapsible list of the CFP rankings (after Selection Day, the playoff field);
+  - a collapsible list of the playoff field, then the rest of the final CFP rankings;
   - a table of Rank, Participant, Champion and Points, with the user's own row highlighted.
 - Show nothing about other participants until the edit window closes (`rules.md`: picks are shared after the adjustment).
 - A closable pop-up shows any participant's picks and what each earned.
@@ -414,21 +416,21 @@ Milestones are listed in build order. Milestones 3 (Data) and 4 (Validation) are
     4. The admin runbook ([docs/admin-runbook.md](../docs/admin-runbook.md)) is written (unpausing Supabase, reseeding teams when they change, adding a `seasons` row, seeding participants, bumping the season year, viewing everyone's picks, the login email sender, and troubleshooting).
     5. A readable SQL view of all submissions (with team names) exists in Supabase, and Tyler has access to it and instructions for using it.
 
-Leaderboard milestones (added 12/01). Milestones 11 and 12 are due Dec 5, so projected points are live before the Dec 6 selection show. Milestone 13 has no date. Milestone 14 is due Dec 31, before the January title game.
+Leaderboard milestones (added 12/01, re-dated 12/31). Work starts during the playoff, after the field is set. Milestones 11 and 12 are due Jan 9, so the leaderboard is live before the Jan 14-15 semifinals. Milestones 13 and 14 are due Jan 20, before the Jan 25 title game; Milestone 13 is built after Milestone 14 and may ship after the title game if time runs short.
 
 11. **Rankings and scoring**
-    1. The server reads the newest CFP rankings, the playoff field (seeds) and the national champion from ESPN, with manual overrides for when ESPN is late or wrong.
-    2. Submissions are scored as pure, unit-tested functions: team, seed and champion points, a projected field before Selection Day, and ranks with ties.
+    1. The server reads the final CFP rankings, the playoff field (seeds) and the national champion from ESPN, with manual overrides for when ESPN is late or wrong.
+    2. Submissions are scored against the playoff field as pure, unit-tested functions: team, seed and champion points, and ranks with ties.
 12. **Leaderboard**
     1. Signed-in participants can read everyone's current picks (names only, no emails) once the edit window has closed, through a database function applied to production.
-    2. A `/leaderboard` page, linked from the nav, shows rank, participant, champion and points, highlights the signed-in user, and shows the CFP rankings or playoff field.
-    3. The page is checked on a phone in production before Selection Day, and switches to the actual field after the Dec 6 selection show.
+    2. A `/leaderboard` page, linked from the nav, shows rank, participant, champion and points, highlights the signed-in user, and shows the playoff field.
+    3. The page is checked on a phone in production against the official bracket.
 13. **Submission viewer**
     1. From the leaderboard, a participant can open anyone's picks in a pop-up that shows what each pick earned.
 14. **Champion and pool winner**
     1. Ties are broken by the First Three Out picks.
     2. The leaderboard shows whether each champion pick is still alive, and, once the title game is played, the national champion, final points and the pool winner.
-    3. The code is in production by Dec 31; the champion and winner are confirmed after the January title game.
+    3. The code is in production by Jan 20; the champion and winner are confirmed after the Jan 25 title game.
 
 ### Task Breakdown
 
@@ -863,6 +865,7 @@ Leaderboard milestones (added 12/01). Milestones 11 and 12 are due Dec 5, so pro
     - On a phone, visually check the login form and the nav bar's avatar dropdown, which so far were only checked by automated tests and a headless browser.
   - Blockers/Open Questions:
     - Depends on every other milestone being complete (including M10 and M11).
+    - **Closed 12/31 as obsolete (issue #36).** The site launched and the edit window closed Oct 17, so the window checks can't be run this season. Next season's pre-announcement verification in [docs/admin-runbook.md](../docs/admin-runbook.md) covers the flow; the login timing and phone checks are folded into the leaderboard check (Task M15).
 
 #### Follow-ups (after Milestone 10)
 
@@ -902,6 +905,7 @@ Nice-to-haves from the My Picks section, to be ticketed only if time permits: te
     - Orange is not the only cue for links or errors: underlines and text or icon cues stay.
   - Blockers/Open Questions:
     - The code can be built now; only the final docs commit depends on PR 23 (the docs hub, in PR #73). Do it after Milestone 10.
+    - **Needs refinement before anyone starts it (12/31).** The palette itself isn't settled, and the primary-button color is open: this ticket says blue `--accent-2`, while PR 28 shipped green `--confirm` buttons. Deferred until after the Jan 25 title game, so it doesn't conflict with the leaderboard PRs.
 
 - PR 28: Fix logo alignment, add green primary buttons, label the champion
   - User Story: As a user, I would like the picks screens and buttons to look right and be easier to read: the team logo staying in line with its dropdown, a green confirm button for the main action on each screen, and a clearly labeled champion, so I can tell what each thing is at a glance.
@@ -925,38 +929,37 @@ Hardening, also only if time permits:
 #### Milestone 11: Rankings and scoring
 
 - PR 29: Read CFP rankings, the playoff field and the champion from ESPN
-  - User Story: As a user, I would like the site to know the current CFP rankings, the playoff field and the national champion, so the leaderboard can score everyone's picks without anyone typing results in.
+  - User Story: As a user, I would like the site to know the CFP rankings, the playoff field and the national champion, so the leaderboard can score everyone's picks without anyone typing results in.
   - Requirements:
     - A server-only `lib/cfp/` client:
-      - `getLatestRankings(year)` returns the newest committee release, or `null` before the first one.
-      - `getPlayoffGames(year)` returns the CFP games, with each team's seed from `curatedRank.current`.
+      - `getLatestRankings(year)` returns the newest committee release (the Selection Day release), or `null` before the first one. Pick it by date; ESPN's `occurrence.last` was `false` on the 2026 final release.
+      - `getPlayoffGames(year)` returns the CFP games from one request (`scoreboard?groups=80&dates={year}&seasontype=3`), with each team's seed from `curatedRank.current`. Teams not yet known (ESPN's placeholder ids -1 and -2, seed 99) are skipped.
       - Pure functions derive the field (12 ids in seed order, or `null` until seeds 1-12 are all known) and the champion (the National Championship winner, or `null`).
     - `lib/cfp/overrides.ts` holds an optional field and champion per year that replace ESPN's data.
     - `https`, about a 5-second timeout, one typed error for any failure, and about an hour of server-side caching (Cache Components).
-    - Tests run on saved ESPN responses (2026 Week 13, and the 2024 and 2025 final rankings and CFP games), including the known 2024 and 2025 fields and champions.
+    - Tests run on saved ESPN responses (the 2026 Week 15 release and the 2026 CFP games as of 12/31, plus the 2024 and 2025 final rankings and CFP games), including the known fields and champions.
     - Docs: `docs/architecture.md` and `docs/admin-runbook.md` (the overrides).
   - Notes:
     - Full requirements are in issue #82.
-    - The field comes from the playoff games because in 2024 and 2025 the bracket differed from the final top 12.
-    - Unverified: how soon after the selection show ESPN publishes the seeds; whether the scoreboard accepts date ranges.
+    - The field comes from the playoff games because the bracket differed from the final top 12 in 2024, 2025 and 2026.
+    - Checked 12/31: date ranges return 400, and the `seasontype=3` query returns all 11 CFP games for 2024, 2025 and 2026. How soon after the selection show ESPN publishes the seeds is unknown; next season's runbook should record it.
+    - Unverified: whether Next.js keeps serving the cached value when a refresh fails. "Unavailable" is acceptable if not.
   - Blockers/Open Questions:
     - None.
 
-- PR 30: Project the playoff field and score submissions
-  - User Story: As a user, I would like my picks scored the same way Tyler scores them, both before the playoff field is set (projected) and after, so the leaderboard is right.
+- PR 30: Score submissions against the playoff field
+  - User Story: As a user, I would like my picks scored the same way Tyler scores them, so the leaderboard is right.
   - Requirements:
-    - Pure functions in `lib/scoring/` score current picks:
+    - Pure functions in `lib/scoring/` score current picks against the playoff field:
       - 1 point per top-12 pick in the field;
       - 1 more for the correct seed;
-      - 3 for the champion once known (no projected champion points).
+      - 3 for the champion once known.
       - A per-slot breakdown goes to the pop-up.
-    - `projectField` estimates the field from a rankings release: an auto bid for the highest-ranked team in each Power Four conference and the highest-ranked non-power team, at-large spots by ranking, and straight seeding. Notre Dame is at-large only.
-    - `resolveField` prefers the actual field, then the projection, then none.
+    - `resolveField` returns the actual field (or its override), or none.
     - `rankEntries` sorts by total and shares ranks on ties ("T-2").
   - Notes:
     - Full requirements are in issue #83.
-    - The projection assumes each conference's highest-ranked team is its champion, so it's labeled "projected". Unverified: the exact 2026 auto-bid rule; check the CFP site before building.
-    - Don't test the projection against the real 2024 or 2025 fields, which used different auto-bid rules.
+    - The projected field was dropped 12/31 (see [Decisions](#decisions-from-design-review)).
   - Blockers/Open Questions:
     - Uses PR 29's types.
 
@@ -981,21 +984,21 @@ Hardening, also only if time permits:
   - Requirements:
     - `npx supabase db push` applies PR 31's migration, and read-only catalog queries confirm the function and its execute grants.
   - Blockers/Open Questions:
-    - Depends on PR 31. Issue #85.
+    - Depends on PR 31. Must be done before PR 32 deploys. Issue #85.
 
 - PR 32: Add the Leaderboard page
-  - User Story: As a participant, I would like a leaderboard page that shows where everyone stands (including me), each person's champion pick and the current CFP rankings, so I can follow the pool through the end of the season.
+  - User Story: As a participant, I would like a leaderboard page that shows where everyone stands (including me), each person's champion pick and the playoff field, so I can follow the pool through the end of the season.
   - Requirements:
     - `/leaderboard` is gated like My Picks and linked after "My Picks" in the nav.
     - The page shows, in order:
       - a scoring line;
-      - the user's standing ("You're T-7 of 48 with 14 projected points");
-      - a collapsed disclosure: the rankings' top 25 with the projected field marked, or after Selection Day, the playoff field;
+      - the user's standing ("You're T-7 of 48 with 14 points");
+      - a collapsed "View the playoff field" disclosure: seeds 1-12, then the remaining ranked teams;
       - a table of Rank, Participant, Champion and Points, with the user's row highlighted and marked "(you)".
-    - The points label says "Projected" or "Points so far".
+    - The points label reads "Points so far" until the champion is known.
     - States:
       - Picks are not shared before `edit_closes_at`.
-      - Points show "-" before the first rankings, and "Rankings are unavailable" when ESPN fails.
+      - Points show "-" until the field is set, and "Rankings are unavailable" when ESPN fails.
       - "No picks have been submitted" when the year has none.
       - An unexpected error shows a generic alert.
     - No user ids, emails or raw ESPN data reach the browser.
@@ -1005,26 +1008,24 @@ Hardening, also only if time permits:
     - Full requirements are in issue #86.
     - Differences from the mock: see [Leaderboard Page](#leaderboard-page).
   - Blockers/Open Questions:
-    - Depends on PRs 29, 30 and 31. Target: in production before Dec 6.
+    - Depends on PRs 29, 30 and 31, and Task M13. Target: in production by Jan 9, before the semifinals.
 
-- Task M14: Check the leaderboard in production before Selection Day #manual
+- ~~Task M14: Check the leaderboard in production before Selection Day~~ #manual
+  - Dropped 12/31 (issue #87, closed): Selection Day has passed. Its checks moved to Task M15.
+
+- Task M15: Check the leaderboard in production #manual
   - Requirements:
     - On a phone, signed in as a participant:
       - the page opens from the nav;
       - the user's row and standing are right;
-      - the points are labeled projected;
-      - the disclosure works, nothing scrolls sideways, and both themes look right.
-    - Two participants' points are checked by hand.
+      - the points read "Points so far" and the disclosure shows the playoff field;
+      - seeds 1-12 match the official bracket at `collegefootballplayoff.com`;
+      - nothing scrolls sideways, and both themes look right.
+    - Two participants' points are checked by hand against the bracket and `rules.md`.
     - Signed out, `/leaderboard` redirects to `/login`.
+    - If a seed is wrong, set the field override in a PR.
   - Blockers/Open Questions:
-    - Depends on PR 32 and M13. Issue #87.
-
-- Task M15: Confirm the actual playoff field after the Dec 6 selection show #manual
-  - Requirements:
-    - After the show, the page shows the actual field and the seeds match the official bracket. If ESPN is late or wrong after a few hours, set the field override in a PR.
-    - Record in the issue how long ESPN took to publish the seeds.
-  - Blockers/Open Questions:
-    - Depends on PR 32 in production. Needs the maintainer on Dec 6. Issue #88.
+    - Depends on PR 32 in production. Before the Jan 14 semifinal. Issue #88.
 
 #### Milestone 13: Submission viewer
 
@@ -1032,36 +1033,36 @@ Hardening, also only if time permits:
   - User Story: As a participant, I would like to open anyone's submission from the leaderboard and see what each pick earned, so I understand the standings and what I get points for.
   - Requirements:
     - Each name on the leaderboard opens a native `<dialog>` with:
-      - the 12 picks and what each earned, in text ("In the field (+1)", "Correct seed (+1)", "projected" while projected);
-      - the First Three Out;
+      - the 12 picks and what each earned, in text ("In the field (+1)", "Correct seed (+1)", "Not in the field");
+      - the First Three Out, with their tiebreaker results;
       - the champion;
       - totals matching the table.
     - It closes with a button, Escape or the backdrop, and focus returns to the name.
     - Docs: `docs/leaderboard.md`.
   - Notes:
     - Full requirements are in issue #89.
-    - Scheduled after Selection Day by decision: it doesn't change anyone's points.
+    - It is the only place participants see each other's full picks and the tiebreaker results, so it stays in scope (12/31). It is built after Milestone 14 because it doesn't change anyone's points; if time runs short it ships after the title game.
   - Blockers/Open Questions:
-    - Depends on PR 32.
+    - Depends on PR 32. Shows the tiebreaker once PR 34 has merged.
 
 #### Milestone 14: Champion and pool winner
 
 - PR 34: Break ties with the First Three Out picks
   - User Story: As a participant, I would like ties broken by the First Three Out picks, as the rules say, so the pool ends with one winner.
   - Requirements:
-    - Each First Three Out pick earns 1 point if the team is ranked #13-15 in the CFP rankings used for scoring, and 1 more if its slot equals its ranking (option (b), the working assumption; see [Open Questions](#open-questions)).
+    - The "first three out" are the three highest-ranked teams in the final CFP rankings that are not in the playoff field (option (a), decided 12/31). For 2026: #12 USC, #13 Alabama and #14 Oklahoma, in that order.
+    - Each First Three Out pick earns 1 point if the team is one of the first three out, and 1 more if its slot matches its place (slot 13 = the highest-ranked team left out). The maximum is 6.
     - `rankEntries` sorts by total, then tiebreaker. Ranks are shared only when both are equal. Tiebreaker points never add to the total.
     - The pop-up shows the tiebreaker results.
   - Notes:
-    - Full requirements and the 2024 and 2025 comparison of the two readings are in issue #90.
+    - Full requirements and the 2024-2026 examples are in issue #90.
   - Blockers/Open Questions:
-    - **Ask Drew to confirm the tiebreaker definition before implementing it** (Tyler is being consulted).
     - Depends on PRs 29, 30 and 32.
 
 - PR 35: Show champion status and the pool winner
   - User Story: As a participant, I would like to see during the playoff whether each champion pick is still alive, and to see the national champion and the pool winner once the title game is played.
   - Requirements:
-    - Once the field is known, a champion pick that isn't in the field or has lost a CFP game shows "Out".
+    - A champion pick that isn't in the field or has lost a CFP game shows "Out".
     - When the champion is known:
       - champion points count, and the points read "Final points";
       - a banner shows the national champion and the pool winner, or co-winners when the tiebreaker doesn't separate them.
@@ -1069,16 +1070,17 @@ Hardening, also only if time permits:
   - Notes:
     - Full requirements are in issue #91.
     - ESPN marks the champion (`winner: true` on the National Championship game, checked for 2024 and 2025).
+    - As of 12/31, five 2026 teams are already out (Indiana, Tennessee, Texas Tech, Boise State and Miami), so the marker matters from launch.
   - Blockers/Open Questions:
     - Depends on PRs 29, 30, 32 and 34.
 
 - Task M16: Confirm the champion and pool winner after the title game #manual
   - Requirements:
-    - After the January title game, confirm the champion, final points and winner in production, and check the top two by hand.
+    - After the Jan 25 title game (7:30pm ET), confirm the champion, final points and winner in production, and check the top two by hand.
     - Set the champion override if ESPN hasn't marked the champion.
     - Tell Tyler.
   - Blockers/Open Questions:
-    - Depends on PR 35 in production. It runs after the milestone's Dec 31 due date by design. Issue #92.
+    - Depends on PR 35 in production. It runs after the milestone's Jan 20 due date by design. Issue #92.
 
 ## Decisions from Design Review
 
@@ -1149,21 +1151,29 @@ Hardening, also only if time permits:
 - **The field and champion come from ESPN.** The playoff games carry each team's seed (`curatedRank.current`) and the title game marks the winner, both checked against 2024 and 2025. Manual overrides in `lib/cfp/overrides.ts` are the fallback.
   - A `cfp_results` table was rejected: a migration and write path aren't worth it for one value a year.
   - Scoring the top 12 straight from the rankings was rejected: the bracket differed from the final top 12 in both 2024 and 2025.
-- **Projected points before Selection Day:** the field is projected from the rankings and labeled "projected". There are no projected champion points.
+- ~~**Projected points before Selection Day**~~ (12/01): dropped 12/31, because the work starts after the field is set. The planned rule would also have been wrong for 2026: Boise State took the Group of Six bid while unranked and pushed out #12 USC, but the projection gave the bid to the highest-*ranked* non-power team. Moved to the roadmap.
 - **Picks visibility:** a narrow `security definer` function (`leaderboard_entries`) that returns names and current picks only, and nothing before the edit window closes.
   - Reusing `all_submissions` was rejected: emails, `security_invoker`, and no API grants.
   - Widening RLS was rejected: it would expose initial picks and timestamps.
 - **Fallback when rankings are missing or ESPN is down:** the table still shows names and champions, with a message in place of points.
-- **The winner is decided after the national title game**, not on Selection Day, because the champion's 3 points can change the result. The champion-and-winner work is a separate milestone due Dec 31.
-- **Tiebreaker:** the First Three Out, scored per pick (1 for a team ranked #13-15, 1 for its exact placement), used only to order participants with equal totals. The reading of "13-15" is still open (see Open Questions).
+- **The winner is decided after the national title game**, not on Selection Day, because the champion's 3 points can change the result. The champion-and-winner work is a separate milestone, due Jan 20 since the 12/31 re-plan.
+- **Tiebreaker:** the First Three Out, scored per pick (1 for a correct team, 1 for its exact placement), used only to order participants with equal totals. Decided 12/31: the first three out are the three highest-ranked teams in the final rankings that missed the field (option (a)), not the teams ranked exactly #13-15 (option (b)).
 - **Layout (vs. the mock):**
   - a Champion column instead of "X's Picks" links, with the participant's name opening their picks;
   - the user's own row highlighted, plus a standing line;
-  - after Selection Day, the rankings disclosure becomes the playoff field;
+  - the disclosure shows the playoff field (the pre-Selection-Day rankings view was dropped 12/31);
   - no fixed-height box and no pagination;
-  - the submission pop-up moves after Selection Day;
+  - the submission pop-up comes after Milestone 14 (12/31), since it doesn't change points;
   - a "still alive" marker for champion picks is added to Milestone 14.
+
+*Re-planned 12/31:*
+
+- **Format:** 2026 used four Power Four auto bids plus one Group of Six bid, with straight seeding, matching `rules.md`. The real bracket confirms it (Boise State, unranked, was seed 12).
+- **Tiebreaker reading:** option (a), the three highest-ranked teams not in the field (see PR 34).
+- **Projection dropped** for this season (see above).
+- **Submission pop-up (PR 33)** stays in scope, after Milestone 14.
+- **Color scheme (PR 27)** needs refinement and is deferred until after the title game.
 
 ## Open Questions
 
-- **Tiebreaker reading (PR 34, issue #90):** "13-15" may mean the teams ranked exactly #13-15 in the final CFP rankings (option (b), the working assumption), or the three highest-ranked teams not in the field (option (a)). They differed in both 2024 and 2025. Drew is confirming with Tyler; PR 34 must check with Drew before implementing.
+- None at present.
